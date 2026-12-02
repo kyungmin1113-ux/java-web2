@@ -1,0 +1,297 @@
+{
+  "info": {
+    "name": "13주차 선착순 신청",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "13주차 SQL의 D·E·F·G 신청이 비어 있는 상태에서 실행합니다. 기존 신청을 삭제하지 않으며 재실행 시 SQL ④의 범위를 확인해 별도로 초기화하세요."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "d",
+      "value": "143",
+      "type": "string"
+    },
+    {
+      "key": "e",
+      "value": "144",
+      "type": "string"
+    },
+    {
+      "key": "f",
+      "value": "145",
+      "type": "string"
+    },
+    {
+      "key": "g",
+      "value": "146",
+      "type": "string"
+    },
+    {
+      "key": "normal",
+      "value": "3",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "순차 API 검증",
+      "item": [
+        {
+          "name": "E 신청 성공",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user01",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "1234",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/enrollments?postIds={{e}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"응답 안내\", () => pm.expect(pm.response.json().message).to.include(\"확정\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "E 중복 신청",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user01",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "1234",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/enrollments?postIds={{e}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"응답 안내\", () => pm.expect(pm.response.json().error).to.include(\"이미 신청\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D 마지막 자리",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user01",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "1234",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/enrollments?postIds={{d}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"응답 안내\", () => pm.expect(pm.response.json().message).to.include(\"확정\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "D 정원 마감",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user02",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "1234",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/enrollments?postIds={{d}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"응답 안내\", () => pm.expect(pm.response.json().error).to.include(\"마감\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "일반 글 거절",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user02",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "1234",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/enrollments?postIds={{normal}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"응답 안내\", () => pm.expect(pm.response.json().error).to.include(\"모집글이 아닙니다\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "비로그인 거절",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "url": "{{baseUrl}}/api/enrollments?postIds={{e}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "번호 누락",
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "basic",
+              "basic": [
+                {
+                  "key": "username",
+                  "value": "user01",
+                  "type": "string"
+                },
+                {
+                  "key": "password",
+                  "value": "1234",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/enrollments"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"상태 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "연습문제 F·G 역순 30명",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/hello",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const results = await Promise.all(Array.from({length: 30}, (_, i) => {",
+              "  const username = 'user' + String(i + 1).padStart(2, '0');",
+              "  const ids = i % 2 === 0 ? [pm.collectionVariables.get('f'), pm.collectionVariables.get('g')] : [pm.collectionVariables.get('g'), pm.collectionVariables.get('f')];",
+              "  return pm.sendRequest({method:'POST', url:pm.collectionVariables.get('baseUrl') + '/api/enrollments?postIds=' + ids.join(','), header:{Authorization:'Basic ' + btoa(username + ':1234')}});",
+              "}));",
+              "pm.test('역순을 섞어도 30명 모두 성공', () => { pm.expect(results).to.have.length(30); results.forEach(r => pm.expect(r.code).to.eql(200)); });",
+              "pm.test('500 서버 오류 없음', () => pm.expect(results.filter(r => r.code >= 500)).to.have.length(0));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

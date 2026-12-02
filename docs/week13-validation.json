@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-02",
+  "database": "MySQL",
+  "isolation": "REPEATABLE-READ",
+  "experiments": [
+    {
+      "name": "D 정원 1, 서로 다른 30명",
+      "requests": 30,
+      "success": 1,
+      "conflict": 29,
+      "serverErrors": 0,
+      "rows": [
+        {
+          "id": 143,
+          "capacity": 1,
+          "applied": 1,
+          "actual": 1,
+          "duplicates": 0
+        }
+      ]
+    },
+    {
+      "name": "E 정원 5, 서로 다른 30명",
+      "requests": 30,
+      "success": 5,
+      "conflict": 25,
+      "serverErrors": 0,
+      "rows": [
+        {
+          "id": 144,
+          "capacity": 5,
+          "applied": 5,
+          "actual": 5,
+          "duplicates": 0
+        }
+      ]
+    },
+    {
+      "name": "E 동일 회원 5회",
+      "requests": 5,
+      "success": 1,
+      "conflict": 4,
+      "serverErrors": 0,
+      "rows": [
+        {
+          "id": 144,
+          "capacity": 5,
+          "applied": 1,
+          "actual": 1,
+          "duplicates": 0
+        }
+      ]
+    },
+    {
+      "name": "F·G 역순 혼합 30명",
+      "requests": 30,
+      "success": 30,
+      "conflict": 0,
+      "serverErrors": 0,
+      "rows": [
+        {
+          "id": 145,
+          "capacity": 30,
+          "applied": 30,
+          "actual": 30,
+          "duplicates": 0
+        },
+        {
+          "id": 146,
+          "capacity": 30,
+          "applied": 30,
+          "actual": 30,
+          "duplicates": 0
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "mobileOverflow": false,
+  "finalDatabase": [
+    {
+      "id": 143,
+      "capacity": 1,
+      "applied": 1,
+      "actual": 1,
+      "duplicates": 0
+    },
+    {
+      "id": 144,
+      "capacity": 5,
+      "applied": 1,
+      "actual": 1,
+      "duplicates": 0
+    },
+    {
+      "id": 145,
+      "capacity": 30,
+      "applied": 30,
+      "actual": 30,
+      "duplicates": 0
+    },
+    {
+      "id": 146,
+      "capacity": 30,
+      "applied": 30,
+      "actual": 30,
+      "duplicates": 0
+    }
+  ],
+  "httpConcurrentRecheck": [
+    {
+      "capacity": 1,
+      "success": 1,
+      "conflict": 29,
+      "serverErrors": 0
+    },
+    {
+      "capacity": 5,
+      "success": 5,
+      "conflict": 25,
+      "serverErrors": 0
+    }
+  ]
+}

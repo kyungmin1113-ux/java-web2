@@ -113,7 +113,9 @@ public class PostService {
     @Transactional
     @PreAuthorize("isAuthenticated()")
     public Post edit(Long id, PostForm form) {
-        Post post = findForEdit(id);
+        Post post = postRepository.findByIdForUpdate(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "글이 존재하지 않습니다."));
+        checkWriter(post);
         validate(form);
         String poster = savePoster(form.getPoster());
         if (poster != null) {
@@ -129,7 +131,8 @@ public class PostService {
     @Transactional
     @PreAuthorize("isAuthenticated()")
     public void delete(Long id) {
-        Post post = findById(id);
+        Post post = postRepository.findByIdForUpdate(id)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "글이 존재하지 않습니다."));
         if (!isAdmin()) {
             checkWriter(post);
         }
